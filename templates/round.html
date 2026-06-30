@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ algo.title }} — The Ceremony</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='invite.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='round.css') }}">
+</head>
+<body class="invite-bg">
+
+<main class="round-wrap">
+  <header class="round-header">
+    <a class="back-link" href="{{ url_for('concept', key=key) }}">&larr; invitation</a>
+    <h1 class="round-title">{{ algo.title }}</h1>
+    <div class="round-meta">
+      <span id="progress-label">Step 0 / 0</span>
+      <span class="dot">&middot;</span>
+      <span id="accuracy-label">Accuracy —</span>
+    </div>
+  </header>
+
+  <section class="stage" id="range-box">
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section class="prompt-panel" id="prompt-panel">
+    <p class="prompt-text" id="prompt-text">Loading the ceremony…</p>
+    <div class="options" id="options"></div>
+    <p class="explanation" id="explanation"></p>
+    <button class="continue-btn" id="continue-btn" style="display:none;">Continue</button>
+  </section>
+
+</main>
+
+<div class="overlay" id="complete-overlay">
+  <div class="complete-card">
+    <p class="complete-eyebrow">Ceremony Complete</p>
+    <h2>{{ algo.title }}, sorted</h2>
+    <p class="complete-stat" id="complete-stat"></p>
+    {% if next_key %}
+    <a class="begin-btn" href="{{ url_for('concept', key=next_key) }}">Next Invitation &rarr;</a>
+    {% else %}
+    <a class="begin-btn" href="{{ url_for('home') }}">Back to All Invitations</a>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  const ALGO_KEY = "{{ key }}";
+</script>
+<script src="{{ url_for('static', filename='round.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorted, With Love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='invite.css') }}">
+</head>
+<body class="invite-bg">
+
+<main class="home-wrap">
+  <p class="home-eyebrow">An Algorithmic Affair</p>
+  <h1 class="home-title">Sorted, With Love</h1>
+  <p class="home-sub">Five ceremonies. Five ways an array finds order.<br>Choose one to receive its invitation.</p>
+
+  <div class="card-row">
+    {% for c in cards %}
+    <a class="invite-link-card" href="{{ url_for('concept', key=c.key) }}">
+      <span class="card-number">{{ '%02d' % c.order }}</span>
+      <span class="card-title">{{ c.title }}</span>
+      <span class="card-tagline">{{ c.tagline }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</main>
+
+</body>
+</html>

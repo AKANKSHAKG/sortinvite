@@ -1,0 +1,214 @@
+:root {
+  --paper: #FFFCF6;
+  --paper-edge: #FBF6EA;
+  --ink: #2E2A24;
+  --ink-soft: #6B6457;
+  --gold: #B8923F;
+  --gold-deep: #93722C;
+  --blush: #DDA9A3;
+
+  --font-display: "Cormorant Garamond", "Georgia", serif;
+  --font-body: "EB Garamond", "Georgia", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.invite-bg {
+  background: var(--paper);
+  background-image:
+    radial-gradient(ellipse 900px 500px at 50% 0%, var(--paper-edge) 0%, transparent 70%);
+  color: var(--ink);
+  font-family: var(--font-body);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ---------- Floral side decorations (concept page) ---------- */
+.floral {
+  position: fixed;
+  top: 0;
+  width: 130px;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.floral svg { width: 100%; height: 100%; display: block; }
+.floral-left { left: 0; }
+.floral-right { right: 0; transform: scaleX(-1); }
+
+@media (max-width: 760px) {
+  .floral { width: 56px; opacity: 0.7; }
+}
+
+/* ---------- Home page ---------- */
+.home-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 80px 24px 100px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.home-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 13px;
+  color: var(--gold-deep);
+  margin: 0 0 10px;
+}
+
+.home-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 58px;
+  margin: 0 0 18px;
+  letter-spacing: 0.01em;
+}
+
+.home-sub {
+  color: var(--ink-soft);
+  font-size: 19px;
+  line-height: 1.6;
+  margin: 0 auto 56px;
+  max-width: 460px;
+}
+
+.card-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.invite-link-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 22px;
+  border: 1px solid #E7DFCE;
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--ink);
+  background: rgba(255,255,255,0.5);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.invite-link-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(184,146,63,0.16);
+}
+
+.card-number {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--gold);
+  font-size: 15px;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 25px;
+}
+
+.card-tagline {
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+/* ---------- Concept (invitation) page ---------- */
+.invite-wrap {
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 70px 32px 90px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.back-link {
+  display: inline-block;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  text-decoration: none;
+  margin-bottom: 48px;
+  border-bottom: 1px solid transparent;
+}
+.back-link:hover { border-bottom-color: var(--ink-soft); }
+
+.invite-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 12.5px;
+  color: var(--gold-deep);
+  margin: 0 0 14px;
+}
+
+.invite-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 52px;
+  margin: 0 0 14px;
+}
+
+.invite-tagline {
+  font-size: 18px;
+  color: var(--ink-soft);
+  font-style: italic;
+  margin: 0 0 34px;
+  line-height: 1.5;
+}
+
+.invite-divider {
+  color: var(--gold);
+  font-size: 18px;
+  margin-bottom: 34px;
+  letter-spacing: 0.3em;
+}
+
+.invite-vows {
+  font-size: 19px;
+  line-height: 1.85;
+  color: var(--ink);
+  margin: 0 0 30px;
+  text-align: left;
+}
+
+.invite-complexity {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin: 0 0 44px;
+}
+
+.begin-btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  color: var(--paper);
+  background: var(--gold-deep);
+  padding: 15px 36px;
+  border-radius: 2px;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+.begin-btn:hover { background: #7A5E23; transform: translateY(-1px); }
+
+@media (max-width: 600px) {
+  .home-title { font-size: 42px; }
+  .invite-title { font-size: 38px; }
+  .invite-vows { font-size: 17px; }
+}
